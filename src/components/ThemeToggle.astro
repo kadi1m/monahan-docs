@@ -1,0 +1,31 @@
+<button type="button" data-theme-toggle><span class="to-light">Light</span><span class="to-dark">Dark</span></button>
+
+<script>
+  for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem('starlight-theme', theme);
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--sl-color-white);
+  }
+  :global([data-theme='light']) .to-light,
+  :global([data-theme='dark']) .to-dark {
+    display: none;
+  }
+</style>

@@ -1,0 +1,6 @@
+{/* Black unless the reader chose light. Inline, so the page never flashes. */}
+<script is:inline>
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem('starlight-theme') === 'light' ? 'light' : 'dark';
+  } catch {}
+</script>

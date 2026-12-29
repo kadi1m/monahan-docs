@@ -1,0 +1,485 @@
+/* Black, white and greys. Colour is kept for one job: telling the machines in
+   an example apart, so it is always clear where a command runs. The hub is
+   orange, any other machine is blue, in figures and above code alike. */
+:root {
+  --sl-font: 'Archivo Variable';
+  --sl-font-mono: 'JetBrains Mono Variable';
+  --wide: 'wdth' 112;
+
+  --hub: #ff7f2a;
+  --machine: #6cb6ff;
+
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #f0f0f0;
+  --sl-color-gray-2: #cfcfcf;
+  --sl-color-gray-3: #9c9c9c;
+  --sl-color-gray-4: #6e6e6e;
+  --sl-color-gray-5: #333;
+  --sl-color-gray-6: #131313;
+  --sl-color-black: #000;
+
+  --sl-color-accent-low: #1c1c1c;
+  --sl-color-accent: #fff;
+  --sl-color-accent-high: #fff;
+  --sl-color-text-accent: #fff;
+  --sl-color-text-invert: #000;
+  --sl-color-bg-nav: #000;
+  --sl-color-bg-sidebar: #000;
+  --sl-color-bg-inline-code: transparent;
+  --sl-color-hairline: #262626;
+  --sl-color-hairline-light: #3d3d3d;
+  --sl-color-hairline-shade: transparent;
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.75);
+
+  --sl-nav-height: 4rem;
+  --sl-sidebar-width: 16.5rem;
+  --sl-content-width: 43rem;
+  --sl-nav-pad-x: 1.25rem;
+  --sl-sidebar-pad-x: 1.25rem;
+  --sl-content-pad-x: 1.25rem;
+  --sl-line-height: 1.65;
+  --sl-text-h1: clamp(2.125rem, 1.8rem + 1.6vw, 2.875rem);
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.1875rem;
+  --sl-text-body: 1.0625rem;
+}
+:root[data-theme='light'] {
+  --hub: #b54708;
+  --machine: #0b62b8;
+
+  --sl-color-white: #000;
+  --sl-color-gray-1: #161616;
+  --sl-color-gray-2: #2b2b2b;
+  --sl-color-gray-3: #5c5c5c;
+  --sl-color-gray-4: #8a8a8a;
+  --sl-color-gray-5: #cdcdcd;
+  --sl-color-gray-6: #f3f3f3;
+  --sl-color-gray-7: #f3f3f3;
+  --sl-color-black: #fff;
+
+  --sl-color-accent-low: #ececec;
+  --sl-color-accent: #000;
+  --sl-color-accent-high: #000;
+  --sl-color-text-accent: #000;
+  --sl-color-text-invert: #fff;
+  --sl-color-bg-nav: #fff;
+  --sl-color-bg-sidebar: #fff;
+  --sl-color-hairline: #dcdcdc;
+  --sl-color-hairline-light: #dcdcdc;
+  --sl-color-backdrop-overlay: rgb(255 255 255 / 0.8);
+}
+
+h1, h2, h3, h4 {
+  font-variation-settings: var(--wide);
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--sl-color-white);
+  outline-offset: 3px;
+}
+
+/* Frame: one sheet, no panels. */
+.page > .header,
+.sidebar-pane,
+.right-sidebar {
+  border: 0;
+}
+.content-panel + .content-panel {
+  border: 0;
+  padding-top: 0;
+}
+.content-panel:first-of-type {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+}
+
+/* Text */
+.sl-markdown-content :is(h2, h3):not(:first-child) {
+  margin-top: 2.75em;
+}
+.sl-markdown-content :is(h2, h3) + * {
+  margin-top: 0.75rem;
+}
+.sl-markdown-content h3:not(:first-child) {
+  margin-top: 2em;
+}
+.sl-markdown-content a:not([class]) {
+  color: var(--sl-color-white);
+  text-decoration-color: var(--sl-color-gray-4);
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+.sl-markdown-content strong {
+  color: var(--sl-color-white);
+}
+.sl-markdown-content :not(pre) > code {
+  padding: 0;
+  color: var(--sl-color-white);
+  font-size: 0.9em;
+}
+
+/* Tables: the command is the row's name, so no grid is needed. */
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+}
+.sl-markdown-content :is(th, td) {
+  padding: 0.625rem 1.5rem 0.625rem 0;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  vertical-align: baseline;
+}
+.sl-markdown-content th {
+  color: var(--sl-color-gray-3);
+  font-weight: 400;
+  font-size: var(--sl-text-sm);
+}
+.sl-markdown-content thead:not(:has(th:not(:first-child, :empty))) {
+  display: none;
+}
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Asides */
+.starlight-aside {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background: none;
+  color: var(--sl-color-gray-2);
+}
+.starlight-aside__title {
+  color: var(--sl-color-white);
+  font-size: inherit;
+}
+.starlight-aside__icon {
+  display: none;
+}
+.sl-markdown-content .starlight-aside a {
+  color: var(--sl-color-white);
+}
+
+/* Code. The line above a block says where to run it. */
+.expressive-code .frame {
+  box-shadow: none;
+}
+.expressive-code .frame.has-title .header {
+  display: block;
+  background: none;
+}
+.expressive-code .frame.has-title .header::before {
+  display: none;
+}
+.expressive-code .frame.has-title .title {
+  display: block;
+  padding: 0 0 0.375rem;
+  border: 0;
+  background: none;
+  color: var(--sl-color-gray-3);
+  font-family: var(--__sl-font);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+}
+.expressive-code .frame.has-title .title::after {
+  display: none;
+}
+.expressive-code .frame.has-title.at-hub .title {
+  color: var(--hub);
+}
+.expressive-code .frame.has-title.at-machine .title {
+  color: var(--machine);
+}
+
+/* Sidebar: lines its text up with the header above it. */
+.sidebar-content {
+  padding-inline-start: calc(var(--sl-sidebar-pad-x) - 0.5rem);
+}
+
+/* Copy: always there, and a word. On commands it sits level with the title. */
+.expressive-code .copy {
+  inset-inline-end: 0;
+}
+.expressive-code .frame:not(.has-title) .copy {
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.875rem;
+}
+.expressive-code .frame.has-title .copy {
+  inset-block-start: 0;
+}
+.expressive-code .frame .copy button {
+  position: static;
+  width: auto;
+  height: auto;
+  opacity: 1 !important;
+  background: none;
+  color: var(--sl-color-white);
+  font: 600 var(--sl-text-sm) / 1.4 var(--__sl-font);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-gray-4);
+  text-underline-offset: 0.2em;
+}
+.expressive-code .frame .copy button::before {
+  display: none;
+}
+.expressive-code .frame .copy button::after {
+  position: static;
+  display: inline;
+  margin: 0;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  content: 'Copy';
+}
+.expressive-code .frame .copy button:hover {
+  text-decoration-color: currentColor;
+}
+.expressive-code .copy div {
+  display: contents;
+}
+/* What a command prints is not for copying. */
+.expressive-code .frame:has(pre[data-language='txt']) .copy {
+  display: none;
+}
+.expressive-code .frame .copy .feedback {
+  display: block;
+}
+/* Tables with an example for every line, shown under the line. */
+.examples-hint {
+  margin-bottom: 0.25rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+.examples-hint::before {
+  content: 'Point at a line for an example.';
+}
+.examples :is(thead, th:last-child) {
+  display: none;
+}
+.examples thead:has(th:nth-child(4)) {
+  display: table-header-group;
+}
+.examples tbody tr {
+  position: relative;
+}
+.examples tbody tr:is(:hover, :focus-within, .open) td {
+  border-bottom-color: var(--sl-color-white);
+}
+.sl-markdown-content .examples td:last-child {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 1px);
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 3px;
+  background: var(--sl-color-black);
+  line-height: 1.6;
+  visibility: hidden;
+  /* Moving on to the next line must not get caught by the box over it. */
+  pointer-events: none;
+}
+.examples td:first-child {
+  white-space: nowrap;
+}
+.sl-markdown-content .examples td:last-child code {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  white-space: pre-wrap;
+}
+.sl-markdown-content .examples td:last-child code:first-child {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+.sl-markdown-content .examples tr:is(:hover, :focus-within, .open) td:last-child {
+  visibility: visible;
+}
+.copy-cell {
+  margin-inline-start: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sl-color-white);
+  font: 600 var(--sl-text-sm) / 1.4 var(--__sl-font);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-gray-4);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.copy-cell:hover {
+  text-decoration-color: currentColor;
+}
+@media (hover: hover) {
+  .examples tr:not(:hover, :focus-within, .open) .copy-cell {
+    opacity: 0;
+  }
+}
+@media (hover: none) {
+  .examples-hint::before {
+    content: 'Tap a line for an example.';
+  }
+}
+@media (max-width: 40rem) {
+  .sl-markdown-content .examples :is(table, tbody, tr, td),
+  .sl-markdown-content .examples:has(th:nth-child(4)) :is(table, tbody, tr, td) {
+    display: block;
+    overflow: visible;
+  }
+  .sl-markdown-content .examples table thead {
+    display: none;
+  }
+  .sl-markdown-content .examples tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .sl-markdown-content .examples td {
+    padding: 0;
+    border: 0;
+  }
+  .sl-markdown-content .examples tr:not(.open) td:last-child:last-child:last-child {
+    display: none;
+  }
+  .sl-markdown-content .examples td:last-child {
+    position: static;
+    margin-top: 0.625rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-4);
+  }
+  .sl-markdown-content .examples tr.open td:last-child {
+    width: auto;
+  }
+}
+
+/* Values the reader fills in: a box above the command, and its place in it. */
+.fills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  column-gap: 1rem;
+  margin-top: 1.5rem;
+}
+/* Label, box, hint and problem line up with those next to them. */
+.fill {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+.fill-label {
+  align-self: end;
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+.fill :is(input, select) {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 3px;
+  background: var(--sl-color-black);
+  color: var(--sl-color-white);
+  font: 1rem / 1.5 var(--__sl-font-mono);
+}
+.fill :is(input, select):focus {
+  border-color: var(--sl-color-white);
+  outline: 1px solid var(--sl-color-white);
+  outline-offset: 0;
+}
+.fill-hint {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+.fill-hint code {
+  color: var(--sl-color-gray-2);
+  font-family: var(--__sl-font-mono);
+}
+.fill-wrong {
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+}
+.fill-wrong:empty {
+  display: none;
+}
+.expressive-code [data-fill] {
+  color: var(--sl-color-gray-3);
+  text-decoration: underline dashed;
+  text-decoration-color: var(--sl-color-gray-4);
+  text-underline-offset: 0.3em;
+}
+.expressive-code [data-fill].filled {
+  color: var(--sl-color-white);
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (scripting: none) {
+  .fill,
+  .expressive-code .copy {
+    display: none;
+  }
+}
+
+/* On this page */
+.right-sidebar-panel h2 {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+}
+.right-sidebar-panel a[aria-current='true'] {
+  color: var(--sl-color-white);
+}
+
+/* Search: a word in the header, not a box. */
+site-search button[data-open-modal] {
+  width: auto;
+  max-width: none;
+  padding: 0;
+  gap: 0.625rem;
+  border: 0;
+  background: none;
+  color: var(--sl-color-gray-2);
+  font-size: inherit;
+}
+site-search button[data-open-modal]:hover {
+  color: var(--sl-color-white);
+}
+site-search button[data-open-modal] > svg {
+  display: none;
+}
+site-search button[data-open-modal] > span {
+  display: block;
+}
+site-search button[data-open-modal] > kbd {
+  margin: 0;
+  background: none;
+  color: var(--sl-color-gray-4);
+}
+@media (max-width: 49.99rem) {
+  site-search button[data-open-modal] > kbd {
+    display: none !important;
+  }
+}
+
+/* API reference: methods are words, not traffic lights. */
+html:root,
+html:root[data-theme='light'] {
+  --sl-openapi-method-bg-get: transparent;
+  --sl-openapi-method-bg-put: transparent;
+  --sl-openapi-method-bg-post: transparent;
+  --sl-openapi-method-bg-delete: transparent;
+  --sl-openapi-method-bg-patch: transparent;
+  --sl-openapi-method-border-get: var(--sl-color-gray-4);
+  --sl-openapi-method-border-put: var(--sl-color-gray-4);
+  --sl-openapi-method-border-post: var(--sl-color-gray-4);
+  --sl-openapi-method-border-delete: var(--sl-color-gray-4);
+  --sl-openapi-method-border-patch: var(--sl-color-gray-4);
+}

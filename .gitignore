@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+
+# Copied from the other repos by scripts/sync.mjs
+src/generated/
+src/content/docs/*/

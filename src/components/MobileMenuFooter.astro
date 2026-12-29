@@ -1,0 +1,27 @@
+---
+// On a phone, the header has no room for these.
+import ThemeToggle from './ThemeToggle.astro';
+import site from '../../site.mjs';
+import { home, projectAt } from '../project';
+
+const project = projectAt(Astro.url.pathname);
+---
+
+<div class="phone">
+  {project && <a href={home}>All projects</a>}
+  <a href={project ? `https://github.com/${project.repo}` : site.github}>GitHub</a>
+  <ThemeToggle />
+</div>
+
+<style>
+  .phone {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .phone a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+// Access in wg-m-core is two switches in one wire: the hub's and the machine's.
+// The reader runs the real commands, and sees where a connection stops.
+---
+
+<div class="figure" data-allow="off" data-open="off">
+  <div class="wire" aria-hidden="true">
+    <span class="end machine">web</span>
+    <i class="run a"></i>
+    <span class="switch s1">
+      <b class="hub">hub</b>
+      <svg viewBox="0 0 72 48"><circle cx="8" cy="36" r="4" /><circle cx="64" cy="36" r="4" /><path d="M8 36H64" /></svg>
+    </span>
+    <i class="run b"></i>
+    <span class="switch s2">
+      <b class="machine">db</b>
+      <svg viewBox="0 0 72 48"><circle cx="8" cy="36" r="4" /><circle cx="64" cy="36" r="4" /><path d="M8 36H64" /></svg>
+    </span>
+    <i class="run c"></i>
+    <span class="end port">5432</span>
+  </div>
+
+  <p class="state" role="status">Stops at the hub. Nobody has allowed web to reach db.</p>
+
+  <div class="commands">
+    <button type="button" data-key="allow" aria-pressed="false">
+      <span class="hub">On the hub</span>
+      <code data-off="sudo wg-m-core allow web db" data-on="sudo wg-m-core deny web db">sudo wg-m-core allow web db</code>
+      <em>Run</em>
+    </button>
+    <button type="button" data-key="open" aria-pressed="false">
+      <span class="machine">On db</span>
+      <code data-off="sudo wg-m-core open 5432" data-on="sudo wg-m-core close 5432">sudo wg-m-core open 5432</code>
+      <em>Run</em>
+    </button>
+  </div>
+</div>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('.figure')) {
+    const state = figure.querySelector('.state')!;
+    const show = () => {
+      const allow = figure.dataset.allow === 'on';
+      const open = figure.dataset.open === 'on';
+      state.textContent = !allow
+        ? open
+          ? 'Still stops at the hub. The port is open, but web may not reach db.'
+          : 'Stops at the hub. Nobody has allowed web to reach db.'
+        : open
+          ? 'Connected. web reaches db on port 5432, and on nothing else.'
+          : 'Gets past the hub and stops at db, where port 5432 is closed.';
+    };
+    for (const button of figure.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        const on = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(on));
+        figure.dataset[button.dataset.key!] = on ? 'on' : 'off';
+        const code = button.querySelector('code')!;
+        code.textContent = (on ? code.dataset.on : code.dataset.off)!;
+        show();
+      });
+    }
+  }
+</script>
+
+<style>
+  .figure {
+    --live: var(--sl-color-white);
+    --dead: var(--sl-color-gray-4);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--sl-color-gray-5);
+  }
+  .hub {
+    color: var(--hub);
+  }
+  .machine {
+    color: var(--machine);
+  }
+
+  .wire {
+    display: flex;
+    align-items: flex-end;
+    padding-top: 1.5rem;
+    font-weight: 600;
+    font-variation-settings: var(--wide);
+    line-height: 1;
+  }
+  .end {
+    font-size: clamp(1rem, 0.7rem + 1.4vw, 1.75rem);
+    /* Sits on the wire: its middle is level with the line. */
+    transform: translateY(calc(50% - 1rem));
+  }
+  .port {
+    color: var(--dead);
+    font-variant-numeric: tabular-nums;
+  }
+  .run {
+    flex: 1;
+    height: 4px;
+    margin-bottom: 0.875rem;
+    background: var(--dead);
+  }
+  .run.a,
+  .run.b {
+    margin-inline-start: 0.875rem;
+  }
+  .run.b,
+  .run.c {
+    margin-inline-start: 0;
+  }
+  .run.c {
+    margin-inline-end: 0.875rem;
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    --w: clamp(3.25rem, 9vw, 6rem);
+    width: var(--w);
+    color: var(--dead);
+  }
+  .switch b {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    font-size: clamp(1rem, 0.7rem + 1.4vw, 1.75rem);
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    /* Puts the contacts level with the wire, at any width. */
+    margin-bottom: calc(1rem - var(--w) / 6);
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 4px;
+  }
+  path,
+  circle {
+    vector-effect: non-scaling-stroke;
+  }
+  circle {
+    stroke-width: 2px;
+  }
+  path {
+    transform-origin: 8px 36px;
+    transform: rotate(-32deg);
+    transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.6, 1);
+  }
+  [data-allow='on'] .s1 path,
+  [data-open='on'] .s2 path {
+    transform: none;
+  }
+
+  /* The wire is live up to the first open switch. */
+  .run.a,
+  [data-allow='on'] .run.b,
+  [data-allow='on'][data-open='on'] .run.c {
+    background: var(--live);
+  }
+  .s1 circle:first-child,
+  .s1 path,
+  [data-allow='on'] .s1,
+  [data-allow='on'] .s2 circle:first-child,
+  [data-allow='on'] .s2 path,
+  [data-allow='on'][data-open='on'] :is(.s2, .port) {
+    color: var(--live);
+    fill: currentColor;
+    stroke: currentColor;
+  }
+
+  .state {
+    min-height: 3.2em;
+    margin-top: 2.25rem;
+    color: var(--sl-color-white);
+    font-size: clamp(1.125rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .commands {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    padding: 0.875rem 1.125rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  button span {
+    grid-column: 1 / -1;
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+  }
+  code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  em {
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--sl-color-gray-4);
+    text-underline-offset: 0.2em;
+  }
+  button:hover em {
+    text-decoration-color: currentColor;
+  }
+  @media (min-width: 50rem) {
+    .commands {
+      grid-template-columns: 1fr 1fr;
+    }
+    .state {
+      min-height: 1.4em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      transition: none;
+    }
+  }
+</style>

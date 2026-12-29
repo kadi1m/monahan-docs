@@ -1,0 +1,31 @@
+---
+// The landing page brings its own heading.
+const { entry, id } = Astro.locals.starlightRoute;
+const landing = entry.data.template === 'splash' && id !== '404';
+---
+
+{
+  !landing && (
+    <>
+      <h1 id="_top">{entry.data.title}</h1>
+      {entry.data.description && <p>{entry.data.description}</p>}
+    </>
+  )
+}
+
+<style>
+  h1 {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-h1);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+  p {
+    max-width: 38ch;
+    margin-top: 0.875rem;
+    color: var(--sl-color-gray-3);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+</style>
